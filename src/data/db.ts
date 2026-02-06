@@ -1,15 +1,15 @@
 // src/data/db.ts
 import * as SQLite from 'expo-sqlite';
 
-// Singleton Pattern: We keep the database connection in one place.
+// Singleton Pattern: We keep the database connection instance here.
 let db: SQLite.SQLiteDatabase;
 
 export const initDatabase = async () => {
-  // 1. Open Database Asynchronously (Similar to OpenAsync in C#)
+  // 1. Open Database Asynchronously
   db = await SQLite.openDatabaseAsync('vocabulary.db');
 
-  // 2. Create Table (Migration)
-  // WAL mode is recommended for performance.
+  // 2. Create Table (Migration Logic)
+  // WAL mode is recommended for performance in SQLite.
   await db.execAsync(`
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS words (
@@ -23,10 +23,10 @@ export const initDatabase = async () => {
     );
   `);
 
-  console.log('Database and Table initialized successfully (Modern API).');
+  console.log('Database and Table initialized successfully (Async Mode).');
 };
 
-// We expose this to access the database from other files (Repositories)
+// Accessor method to get the active DB connection
 export const getDbConnection = () => {
   if (!db) {
     throw new Error("Database not initialized yet! Run initDatabase() first.");

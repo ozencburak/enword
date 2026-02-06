@@ -10,6 +10,4 @@ export interface Word {
     step: number;           // Consecutive correct answers count
     next_review_date: number; // Stored as Unix Timestamp
     created_at: number;     // Creation timestamp
-
-    // TODO: Add 'example_sentence' and 'image_url' in future updates
 }
